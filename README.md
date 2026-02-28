@@ -57,7 +57,7 @@ The model has been evaluated on standard datasets with the following sample resu
 - **PSNR**: 20.531 dB
 - **SSIM**: 0.9109
 
-![Ground Truth vs Hazy vs Dehazed Comparison](3_gt.jpeg)
+![Ground Truth vs Hazy vs Dehazed Comparison](gt2.jpeg)(hazy2.jpeg)
 *Left: Ground Truth | Center: Hazy Input | Right: Dehazed Output*
 
 These metrics demonstrate the model's ability to restore image clarity while maintaining structural similarity to the ground truth.

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pkl
+*.pt
+*.pth
+*.onnx
+
+# Virtualenv
+.venv/
+venv/
+ENV/
+
+# Flask
+static/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local outputs
+outputs/

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Dehazing Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1115;
+            --panel: #141821;
+            --panel-2: #111521;
+            --border: rgba(255,255,255,0.07);
+            --text: rgba(232,232,232,0.95);
+            --muted: rgba(230,230,230,0.70);
+            --accent: #2f6f7a;
+            --accent-2: #7a6a2f;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 40px;
+            color: var(--text);
+        }
+
+        h1 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 40px;
+            letter-spacing: 0.3px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .section {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.00)), var(--panel);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            animation: sectionIn 420ms ease-out;
+        }
+
+        .section:nth-of-type(2) {
+            background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.00)), var(--panel-2);
+        }
+
+        .section:hover {
+            transform: translateY(-1px);
+            transition: transform 180ms ease;
+        }
+
+        .grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            max-width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.02);
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #1f2633;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        button:hover {
+            background: #242d3e;
+            border-color: rgba(255,255,255,0.18);
+            transform: translateY(-1px);
+        }
+
+        form button[type="submit"] {
+            background: color-mix(in srgb, var(--accent) 22%, #1f2633);
+            border-color: color-mix(in srgb, var(--accent) 35%, rgba(255,255,255,0.10));
+        }
+
+        form button[type="submit"]:hover {
+            background: color-mix(in srgb, var(--accent) 30%, #242d3e);
+            border-color: color-mix(in srgb, var(--accent) 45%, rgba(255,255,255,0.18));
+        }
+
+        button:active {
+            transform: translateY(0px);
+        }
+
+        .upload-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            background: #121622;
+            color: #e8e8e8;
+            border: 1px solid color-mix(in srgb, var(--accent) 28%, rgba(255,255,255,0.12));
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        .upload-btn:hover {
+            background: #171c2a;
+            border-color: color-mix(in srgb, var(--accent) 45%, rgba(255,255,255,0.20));
+            transform: translateY(-1px);
+        }
+
+        .upload-hint {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .filename {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .metrics {
+            margin-top: 15px;
+            font-weight: 500;
+            color: rgba(230,230,230,0.9);
+        }
+
+        h3 {
+            margin-top: 0;
+            color: var(--text);
+            border-left: 3px solid color-mix(in srgb, var(--accent) 70%, rgba(255,255,255,0.00));
+            padding-left: 12px;
+        }
+
+        h4 {
+            color: rgba(232,232,232,0.92);
+            font-weight: 600;
+        }
+
+        @keyframes sectionIn {
+            from {opacity: 0; transform: translateY(8px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Image Dehazing Studio</h1>
+
+    <div class="section">
+        <h3>1. Input hazy to output</h3>
+
+        <form method="POST" action="/dehaze" enctype="multipart/form-data">
+
+            <div class="upload-row">
+                <input class="file-input" type="file" name="hazy" id="s1HazyInput" accept="image/*" required>
+                <label class="upload-btn" for="s1HazyInput">Choose hazy image</label>
+                <div class="upload-hint">PNG / JPG</div>
+            </div>
+            <div class="filename" id="s1HazyName"></div>
+
+            <br><br>
+
+            <button type="submit">Dehaze Image</button>
+        </form>
+
+        <div class="grid">
+
+            <div class="box">
+                <h4>Uploaded Hazy</h4>
+                <img id="s1Preview" {% if s1_hazy %}src="{{ s1_hazy }}"{% endif %}>
+            </div>
+
+            {% if s1_output %}
+            <div class="box">
+                <h4>Dehazed Output</h4>
+                <img src="{{ s1_output }}">
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h3>2. Input clean to synthetic haze and again cleaned by model output</h3>
+
+        <form method="POST" action="/synthetic" enctype="multipart/form-data">
+
+            <div class="upload-row">
+                <input class="file-input" type="file" name="clean" id="s2CleanInput" accept="image/*" required>
+                <label class="upload-btn" for="s2CleanInput">Choose clean image</label>
+                <div class="upload-hint">PNG / JPG</div>
+            </div>
+            <div class="filename" id="s2CleanName"></div>
+
+            <br><br>
+
+            <button type="submit">Generate Synthetic Haze + Dehaze</button>
+        </form>
+
+        <div class="grid">
+
+            <div class="box">
+                <h4>Uploaded Clean</h4>
+                <img id="s2CleanPreview" {% if s2_clean %}src="{{ s2_clean }}"{% endif %}>
+            </div>
+
+            {% if s2_synth_hazy %}
+            <div class="box">
+                <h4>Synthetic Hazy</h4>
+                <img src="{{ s2_synth_hazy }}">
+            </div>
+            {% endif %}
+
+            {% if s2_output %}
+            <div class="box">
+                <h4>Dehazed Output</h4>
+                <img src="{{ s2_output }}">
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="section">
+        <h3>3. Submit ground truth and hazed image which predicts the image and computes the metrics</h3>
+
+        <form method="POST" action="/metrics" enctype="multipart/form-data">
+
+            <div class="upload-row">
+                <input class="file-input" type="file" name="gt" id="s3GtInput" accept="image/*" required>
+                <label class="upload-btn" for="s3GtInput">Choose ground truth</label>
+                <div class="upload-hint">PNG / JPG</div>
+            </div>
+            <div class="filename" id="s3GtName"></div>
+
+            <br><br>
+
+            <div class="upload-row">
+                <input class="file-input" type="file" name="hazy" id="s3HazyInput" accept="image/*" required>
+                <label class="upload-btn" for="s3HazyInput">Choose hazy image</label>
+                <div class="upload-hint">PNG / JPG</div>
+            </div>
+            <div class="filename" id="s3HazyName"></div>
+
+            <br><br>
+
+            <button type="submit">Predict + Compute Metrics</button>
+        </form>
+
+        <div class="grid">
+
+            <div class="box">
+                <h4>Ground Truth</h4>
+                <img id="s3GtPreview" {% if s3_gt %}src="{{ s3_gt }}"{% endif %}>
+            </div>
+
+            <div class="box">
+                <h4>Uploaded Hazy</h4>
+                <img id="s3HazyPreview" {% if s3_hazy %}src="{{ s3_hazy }}"{% endif %}>
+            </div>
+
+            {% if s3_output %}
+            <div class="box">
+                <h4>Dehazed Output</h4>
+                <img src="{{ s3_output }}">
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% if psnr %}
+        <div class="metrics">
+            PSNR: {{ psnr }} dB<br>
+            SSIM: {{ ssim }}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+document.getElementById("s1HazyInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    document.getElementById("s1HazyName").textContent = file.name;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("s1Preview").src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById("s2CleanInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    document.getElementById("s2CleanName").textContent = file.name;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("s2CleanPreview").src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById("s3GtInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    document.getElementById("s3GtName").textContent = file.name;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("s3GtPreview").src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+
+document.getElementById("s3HazyInput").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+    document.getElementById("s3HazyName").textContent = file.name;
+
+    const reader = new FileReader();
+    reader.onload = function(event) {
+        document.getElementById("s3HazyPreview").src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+});
+</script>
+
+</body>
+</html>

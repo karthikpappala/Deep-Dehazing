@@ -1,4 +1,4 @@
-# Image Dehazing Studio (Flask)
+# Deep-Dehazing (Flask)
 
 A complete Image Dehazing pipeline built with deep learning models, featuring an interactive web dashboard for processing hazy images and restoring clear visibility. This project addresses the critical need for image dehazing in the Indian context, particularly during North Indian winters when dense fog and smog severely reduce visibility due to stubble burning and temperature inversion.
 

@@ -1,4 +1,22 @@
-# Deep-Dehazing (Flask)
+# Deep Dehazing
+
+## Problem
+
+Haze reduces contrast and hides image detail. The project makes restoration and side-by-side evaluation available through a web interface.
+
+## Approach
+
+Use a U-Net decoder with a MobileNetV2 encoder, train on paired examples, and expose restoration, synthetic haze, and evaluation workflows in Flask.
+
+## Results
+
+The original example below reports **20.531 dB PSNR** and **0.9109 SSIM** on one example. The image shows actual input and target pairs captured from the training notebook.
+
+![Saved notebook visualization of hazy training inputs and their targets.](docs/project-output.png)
+
+*Saved notebook visualization of hazy training inputs and their targets.*
+
+## Project notes
 
 A complete Image Dehazing pipeline built with deep learning models, featuring an interactive web dashboard for processing hazy images and restoring clear visibility. This project addresses the critical need for image dehazing in the Indian context, particularly during North Indian winters when dense fog and smog severely reduce visibility due to stubble burning and temperature inversion.
 
